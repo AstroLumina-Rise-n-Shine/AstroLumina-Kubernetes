@@ -46,6 +46,7 @@ spec:
         runAsGroup: 1001
       # Blue runs on worker-01, green on worker-02 (see README): together
       # with the CP taint this keeps app pods off the control plane.
+      # Hostnames include platform (lbvrt/qm) and environment (stg) prefixes.
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -54,7 +55,8 @@ spec:
                   - key: kubernetes.io/hostname
                     operator: In
                     values:
-                      - rke2-worker-daniel-pirvu-02
+                      - rke2-lbvrt-stg-wk-02
+                      - rke2-qm-stg-wk-02
       # Writable scratch on a read-only root filesystem (emptyDir).
       volumes:
         - name: tmp-vol
